@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoFix Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">MotoFix Admin</div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><i class="fas fa-chart-line"></i> Dashboard</li>
+                    <li><i class="fas fa-users"></i> Users</li>
+                    <li><i class="fas fa-tools"></i> Shops</li>
+                    <li><i class="fas fa-calendar-check"></i> Bookings</li>
+                    <li><i class="fas fa-robot"></i> Chatbot Logs</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Map View</li>
+                    <li><i class="fas fa-cog"></i> Settings</li>
+                    <li><i class="fas fa-sign-out-alt"></i> Logout</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for bookings, users, or shops...">
+                </div>
+                <div class="user-info">
+                    <span class="notification-badge">3</span>
+                    <i class="fas fa-bell"></i>
+                    <img src="https://via.placeholder.com/30/4e73df/ffffff" alt="Admin Avatar" class="avatar">
+                    <span>Admin Name</span>
+                </div>
+            </header>
+
+            <section class="dashboard-grid">
+                <div class="card usage-stats">
+                    <h3>Overall Usage Statistics</h3>
+                    <div class="stat-content">
+                        <div class="chart-donut-placeholder">
+                            <div class="center-text">
+                                <span class="total-number">15,460</span>
+                                <span class="total-label">Total Users/AI Interactions</span>
+                            </div>
+                        </div>
+                        <div class="stat-details">
+                            <p><span class="color-dot blue"></span> Total Shops: <span>5,440</span></p>
+                            <p><span class="color-dot teal"></span> Total Users: <span>10,020</span></p>
+                            <p><span class="color-dot purple"></span> AI Interactions: <span>35,120</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card total-users">
+                    <h3>Total Users/Bookings by Day</h3>
+                    <div class="chart-bar-placeholder">
+                        <p>Weekly trend data goes here...</p>
+                    </div>
+                </div>
+
+                <div class="card latest-bookings">
+                    <h3>Latest Booking Requests</h3>
+                    <div class="booking-list">
+                        <div class="booking-item">
+                            <img src="https://via.placeholder.com/40/f6c23e/ffffff" alt="User Avatar" class="avatar-sm">
+                            <div class="details">
+                                <p class="name">User Juan Dela Cruz</p>
+                                <p class="info">booked at **AutoMech Shop A**</p>
+                            </div>
+                            <div class="status-badge pending">Pending</div>
+                        </div>
+                        <div class="booking-item">
+                            <img src="https://via.placeholder.com/40/36b9cc/ffffff" alt="User Avatar" class="avatar-sm">
+                            <div class="details">
+                                <p class="name">User Maria Santos</p>
+                                <p class="info">AI assisted booking **(Tire Change)**</p>
+                            </div>
+                            <div class="status-badge confirmed">Confirmed</div>
+                        </div>
+                        <div class="booking-item">
+                            <img src="https://via.placeholder.com/40/1cc88a/ffffff" alt="User Avatar" class="avatar-sm">
+                            <div class="details">
+                                <p class="name">User John Doe</p>
+                                <p class="info">booked at **RapidFix Motors**</p>
+                            </div>
+                            <div class="status-badge confirmed">Confirmed</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card shops-near-you">
+                    <h3>Shops Near Users' Last Activity</h3>
+                    <div class="map-placeholder">
+                        
+                    </div>
+                    <div class="shop-status">
+                        <p>Total Status: **10 Active Shops**</p>
+                        <p>Recent Check-in: **QuickStop Motors**</p>
+                        <p class="small-text">Date Range: 10/10/24 - 10/17/24</p>
+                    </div>
+                </div>
+
+                <div class="card monthly-trend full-width">
+                    <h3>Monthly Bookings Trend</h3>
+                    <div class="chart-line-placeholder">
+                        <p>Line chart showing booking volume over the last 6 months...</p>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+</body>
+</html>

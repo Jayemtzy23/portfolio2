@@ -1,0 +1,379 @@
+:root {
+    --primary-color: #4e73df; /* Blue from the image */
+    --secondary-color: #f6c23e; /* Yellow */
+    --success-color: #1cc88a; /* Green */
+    --info-color: #36b9cc; /* Teal */
+    --danger-color: #e74a3b; /* Red */
+    --background-color: #f8f9fc;
+    --sidebar-bg: #212529; /* Dark Sidebar */
+    --text-color: #3a3b45;
+    --card-bg: #ffffff;
+    --border-color: #e3e6f0;
+}
+
+/* Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    color: #ffffff;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0; /* Prevents sidebar from shrinking */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 10px 0 30px 0;
+    color: #fff;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-nav li {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-nav li:hover,
+.sidebar-nav li.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--primary-color);
+    padding-left: 16px; /* Adjust for border */
+}
+
+.sidebar-nav li i {
+    margin-right: 10px;
+}
+
+/* Main Content Area */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header/Top Bar */
+.header {
+    background-color: var(--card-bg);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #f1f1f1;
+    border-radius: 5px;
+    padding: 8px 15px;
+    width: 400px;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    margin-left: 10px;
+    font-size: 0.9rem;
+    width: 100%;
+    outline: none;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.notification-badge {
+    background-color: var(--danger-color);
+    color: white;
+    border-radius: 50%;
+    padding: 3px 6px;
+    font-size: 0.7rem;
+    position: relative;
+    top: -8px;
+    left: 20px;
+    z-index: 10;
+}
+
+.user-info i {
+    font-size: 1.2rem;
+    margin-right: 15px;
+    color: #b0b0b0;
+}
+
+.avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin: 0 10px;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Specific Card Styling */
+
+/* Usage Stats Card */
+.usage-stats .stat-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chart-donut-placeholder {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    /* Mock a donut chart appearance */
+    background: conic-gradient(
+        var(--primary-color) 0% 30%, 
+        var(--info-color) 30% 65%, 
+        var(--secondary-color) 65% 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: inset 0 0 0 15px var(--card-bg); /* Inner white circle to create the "donut" */
+}
+
+.center-text {
+    text-align: center;
+    position: absolute;
+}
+
+.total-number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.total-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #999;
+}
+
+.stat-details p {
+    font-size: 0.9rem;
+    margin: 8px 0;
+}
+
+.color-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.color-dot.blue { background-color: var(--primary-color); }
+.color-dot.teal { background-color: var(--info-color); }
+.color-dot.purple { background-color: #858796; } /* Mocking a secondary color */
+
+
+/* Total Users/Bookings Card */
+.chart-bar-placeholder {
+    height: 200px;
+    background-color: #f9f9ff;
+    border: 1px dashed var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    color: #a0a0a0;
+}
+
+/* Latest Bookings Card */
+.booking-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.booking-item:last-child {
+    border-bottom: none;
+}
+
+.avatar-sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.booking-item .details {
+    flex-grow: 1;
+}
+
+.booking-item .name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.booking-item .info {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    text-align: center;
+}
+
+.status-badge.pending {
+    background-color: var(--secondary-color);
+}
+
+.status-badge.confirmed {
+    background-color: var(--success-color);
+}
+
+
+/* Shops Near You Card */
+.map-placeholder {
+    height: 150px;
+    background-color: #e0e6f0;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.shop-status p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+.shop-status .small-text {
+    font-size: 0.75rem;
+    color: #999;
+}
+
+/* Monthly Trend Card */
+.monthly-trend {
+    grid-column: span 3; /* Make it span all 3 columns */
+}
+
+.chart-line-placeholder {
+    height: 250px;
+    background-color: #f1f7ff;
+    border: 1px dashed var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .monthly-trend {
+        grid-column: span 2;
+    }
+    .sidebar {
+        width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+    }
+    .sidebar-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .sidebar-nav li {
+        border-left: none !important;
+        padding-left: 20px !important;
+    }
+    .header {
+        flex-direction: column;
+    }
+    .search-bar {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    .monthly-trend {
+        grid-column: span 1;
+    }
+    .usage-stats .stat-content {
+        flex-direction: column;
+    }
+    .stat-details {
+        margin-top: 20px;
+    }
+}
